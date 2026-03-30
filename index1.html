@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS GAMING — Level Up Your Setup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config={theme:{extend:{colors:{neon:{300:'#4ade80',400:'#22c55e',500:'#00ff88',600:'#00cc6a'},purp:{400:'#c084fc',500:'#a855f7',600:'#9333ea'},gdark:{50:'#111118',100:'#0d0d14',200:'#0a0a10',300:'#08080d',400:'#060609',500:'#040407'}},fontFamily:{display:['Orbitron','sans-serif'],body:['Inter','sans-serif']}}}}
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#060609;color:#fff}
+        .page{display:none}.page.active{display:block}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0a0a10}::-webkit-scrollbar-thumb{background:#1a1a2e;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:#2a2a3e}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes toastIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+        @keyframes toastOut{from{transform:translateX(0);opacity:1}to{transform:translateX(120%);opacity:0}}
+        @keyframes bounce-in{0%{transform:scale(0)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+        @keyframes neon-pulse{0%,100%{text-shadow:0 0 10px rgba(0,255,136,.5),0 0 40px rgba(0,255,136,.2)}50%{text-shadow:0 0 20px rgba(0,255,136,.8),0 0 60px rgba(0,255,136,.3)}}
+        @keyframes border-glow{0%,100%{border-color:rgba(0,255,136,.2)}50%{border-color:rgba(0,255,136,.5)}}
+        @keyframes scan{0%{top:-10%}100%{top:110%}}
+        @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        .animate-fade{animation:fadeIn .5s ease-out forwards}
+        .toast-enter{animation:toastIn .4s ease-out forwards}
+        .toast-exit{animation:toastOut .3s ease-in forwards}
+        .badge-bounce{animation:bounce-in .3s ease-out}
+        .float-anim{animation:float 4s ease-in-out infinite}
+        .neon-text{animation:neon-pulse 3s ease-in-out infinite}
+        .glow-border{animation:border-glow 3s ease-in-out infinite}
+        .neon-glow{box-shadow:0 0 15px rgba(0,255,136,.15),0 0 30px rgba(0,255,136,.05)}
+        .purp-glow{box-shadow:0 0 15px rgba(168,85,247,.15),0 0 30px rgba(168,85,247,.05)}
+        .gradient-neon{background:linear-gradient(135deg,#00ff88,#a855f7)}
+        .gradient-neon-text{background:linear-gradient(135deg,#00ff88,#22c55e,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .glass{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);backdrop-filter:blur(12px)}
+        .glass-strong{background:rgba(10,10,16,.9);border:1px solid rgba(255,255,255,.06);backdrop-filter:blur(20px)}
+        .product-card{transition:all .4s cubic-bezier(.4,0,.2,1)}
+        .product-card:hover{transform:translateY(-6px);border-color:rgba(0,255,136,.25);box-shadow:0 15px 40px rgba(0,0,0,.4),0 0 25px rgba(0,255,136,.08)}
+        .product-card:hover .p-img{transform:scale(1.08)}
+        .p-img{transition:transform .5s cubic-bezier(.4,0,.2,1)}
+        .btn-neon{position:relative;overflow:hidden;transition:all .3s ease;background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000}
+        .btn-neon:hover{box-shadow:0 0 25px rgba(0,255,136,.4),0 0 50px rgba(0,255,136,.15);transform:translateY(-1px)}
+        .btn-neon::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-20deg);transition:left .5s ease}
+        .btn-neon:hover::after{left:130%}
+        .btn-outline{border:1px solid rgba(0,255,136,.3);color:#00ff88;transition:all .3s ease}
+        .btn-outline:hover{background:rgba(0,255,136,.1);border-color:rgba(0,255,136,.5)}
+        .cat-btn{transition:all .3s ease;cursor:pointer}
+        .cat-btn.active{background:linear-gradient(135deg,#00ff88,#a855f7);color:#000;border-color:transparent;font-weight:600}
+        input:focus,textarea:focus,select:focus{outline:none;border-color:#00ff88!important;box-shadow:0 0 0 3px rgba(0,255,136,.1)}
+        .qty-btn{transition:all .15s ease;cursor:pointer}
+        .qty-btn:hover{background:#00ff88;color:#000}
+        .qty-btn:active{transform:scale(.85)}
+        .nav-link{position:relative;transition:color .3s ease}
+        .nav-link::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:2px;background:#00ff88;transition:all .3s ease;transform:translateX(-50%);border-radius:1px;box-shadow:0 0 8px rgba(0,255,136,.5)}
+        .nav-link:hover::after,.nav-link.active::after{width:100%}
+        .nav-link:hover,.nav-link.active{color:#00ff88}
+        .section-bar{width:50px;height:3px;background:linear-gradient(90deg,#00ff88,#a855f7);border-radius:2px}
+        .mobile-drawer{transition:transform .4s cubic-bezier(.4,0,.2,1)}
+        .mobile-drawer.open{transform:translateX(0)}.mobile-drawer.closed{transform:translateX(100%)}
+        .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .feat-card{transition:all .4s ease}.feat-card:hover{border-color:rgba(0,255,136,.2);transform:translateY(-3px)}
+        .review-card{transition:all .4s ease}.review-card:hover{border-color:rgba(0,255,136,.15)}
+        .old-price{text-decoration:line-through;color:#4b5563}
+        .tag{font-size:10px;letter-spacing:.08em}
+        .platform-badge{font-size:9px;padding:2px 6px;border-radius:4px;font-weight:700;letter-spacing:.05em}
+        .scan-line{position:absolute;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(0,255,136,.15),transparent);animation:scan 4s linear infinite;pointer-events:none}
+        .marquee-track{display:flex;animation:marquee 20s linear infinite;width:max-content}
+        html{scroll-behavior:smooth}
+        .stagger>*{opacity:0;animation:fadeIn .5s ease-out forwards}
+        .stagger>*:nth-child(1){animation-delay:.05s}.stagger>*:nth-child(2){animation-delay:.1s}.stagger>*:nth-child(3){animation-delay:.15s}.stagger>*:nth-child(4){animation-delay:.2s}.stagger>*:nth-child(5){animation-delay:.25s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(7){animation-delay:.35s}.stagger>*:nth-child(8){animation-delay:.4s}
+        .grid-bg{background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:60px 60px}
+    </style>
+</head>
+<body class="antialiased grid-bg">
+
+<!-- Toast -->
+<div id="toast-box" class="fixed top-24 right-4 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+<!-- Mobile Overlay -->
+<div id="mob-overlay" class="fixed inset-0 bg-black/60 z-40 hidden" onclick="closeDrawer()"></div>
+
+<!-- Mobile Drawer -->
+<div id="mob-drawer" class="mobile-drawer closed fixed top-0 right-0 w-72 h-full bg-[#0a0a10] z-50 p-6 flex flex-col border-l border-white/5">
+    <div class="flex justify-between items-center mb-10">
+        <span class="font-display font-bold text-lg neon-text">NEXUS</span>
+        <button onclick="closeDrawer()" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="x" class="w-6 h-6"></i></button>
+    </div>
+    <nav class="flex flex-col gap-5">
+        <a onclick="go('home');closeDrawer()" class="text-gray-300 hover:text-neon-500 cursor-pointer transition-colors font-medium">Home</a>
+        <a onclick="go('shop');closeDrawer()" class="text-gray-300 hover:text-neon-500 cursor-pointer transition-colors font-medium">Shop</a>
+        <a onclick="go('about');closeDrawer()" class="text-gray-300 hover:text-neon-500 cursor-pointer transition-colors font-medium">About</a>
+        <a onclick="go('contact');closeDrawer()" class="text-gray-300 hover:text-neon-500 cursor-pointer transition-colors font-medium">Contact</a>
+        <a onclick="go('cart');closeDrawer()" class="text-gray-300 hover:text-neon-500 cursor-pointer transition-colors font-medium flex items-center gap-2">Cart <span id="mob-badge" class="bg-neon-500 text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span></a>
+    </nav>
+    <div class="mt-auto pt-6 border-t border-white/5"><p class="text-gray-600 text-xs">🎮 Level up your game</p></div>
+</div>
+
+<!-- Product Modal -->
+<div id="p-modal" class="fixed inset-0 z-[80] hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closePM()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[94%] max-w-3xl max-h-[92vh] overflow-y-auto bg-[#0a0a10] border border-white/8 rounded-2xl shadow-2xl">
+        <div id="pm-body"></div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="ok-modal" class="fixed inset-0 z-[90] hidden flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeOk()"></div>
+    <div class="relative bg-[#0a0a10] border border-neon-500/20 rounded-2xl p-10 text-center max-w-md mx-4 animate-fade neon-glow">
+        <div class="w-20 h-20 bg-neon-500/10 rounded-full flex items-center justify-center mx-auto mb-6"><i data-lucide="gamepad-2" class="w-10 h-10 text-neon-500"></i></div>
+        <h3 class="text-2xl font-bold mb-3">Order Placed! 🎮</h3>
+        <p class="text-gray-400 mb-2">Get ready to level up!</p>
+        <p class="text-neon-500 font-semibold mb-6" id="ord-num"></p>
+        <p class="text-gray-500 text-sm mb-8">Estimated delivery: 2-4 business days. Track your order via email.</p>
+        <button onclick="closeOk();go('home')" class="btn-neon font-semibold px-8 py-3 rounded-full">Continue Shopping</button>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 w-full z-30 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between">
+        <a onclick="go('home')" class="cursor-pointer select-none flex items-center gap-2">
+            <i data-lucide="gamepad-2" class="w-6 h-6 text-neon-500"></i>
+            <span class="font-display font-bold text-lg neon-text">NEXUS</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+            <a onclick="go('home')" class="nav-link text-sm font-medium text-gray-300 cursor-pointer" data-n="home">Home</a>
+            <a onclick="go('shop')" class="nav-link text-sm font-medium text-gray-300 cursor-pointer" data-n="shop">Shop</a>
+            <a onclick="go('about')" class="nav-link text-sm font-medium text-gray-300 cursor-pointer" data-n="about">About</a>
+            <a onclick="go('contact')" class="nav-link text-sm font-medium text-gray-300 cursor-pointer" data-n="contact">Contact</a>
+        </div>
+        <div class="flex items-center gap-3">
+            <button onclick="go('cart')" class="relative p-2.5 text-gray-300 hover:text-neon-500 transition-colors rounded-full hover:bg-white/5">
+                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-neon-500 text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+            </button>
+            <button onclick="openDrawer()" class="md:hidden p-2.5 text-gray-300 hover:text-white transition-colors rounded-full hover:bg-white/5"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        </div>
+    </div>
+</nav>
+
+<!-- ==================== HOME ==================== -->
+<div id="page-home" class="page active">
+    <!-- Hero -->
+    <section class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="scan-line"></div>
+        <div class="absolute top-20 left-1/4 w-80 h-80 bg-neon-500/5 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-20 right-1/4 w-96 h-96 bg-purp-500/5 rounded-full blur-[100px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-32 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-neon-500/10 border border-neon-500/20 rounded-full px-4 py-1.5 mb-6 animate-fade">
+                    <span class="w-2 h-2 bg-neon-500 rounded-full animate-pulse"></span>
+                    <span class="text-neon-500 text-xs font-semibold tracking-wider">NEW — PS5 Pro Now Available</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 animate-fade" style="animation-delay:.1s">
+                    LEVEL UP<br>YOUR <span class="gradient-neon-text">GAME</span>
+                </h1>
+                <p class="text-gray-400 text-lg max-w-lg mb-8 font-light animate-fade" style="animation-delay:.2s">Consoles, games, PC components, and peripherals. Everything you need to dominate.</p>
+                <div class="flex flex-col sm:flex-row gap-4 mb-10 animate-fade" style="animation-delay:.3s">
+                    <button onclick="go('shop')" class="btn-neon font-semibold px-8 py-4 rounded-full text-base flex items-center justify-center gap-2"><i data-lucide="shopping-bag" class="w-5 h-5"></i> Shop Now</button>
+                    <button onclick="go('about')" class="btn-outline font-medium px-8 py-4 rounded-full text-base flex items-center justify-center gap-2"><i data-lucide="play" class="w-4 h-4"></i> Our Story</button>
+                </div>
+                <div class="flex gap-8 animate-fade" style="animation-delay:.4s">
+                    <div><p class="text-2xl font-bold text-neon-500">10K+</p><p class="text-gray-500 text-sm">Products</p></div>
+                    <div><p class="text-2xl font-bold text-purp-400">80K+</p><p class="text-gray-500 text-sm">Gamers</p></div>
+                    <div><p class="text-2xl font-bold text-white">4.9★</p><p class="text-gray-500 text-sm">Rating</p></div>
+                </div>
+            </div>
+            <div class="relative flex justify-center animate-fade" style="animation-delay:.3s">
+                <div class="absolute inset-0 bg-neon-500/8 rounded-full blur-[80px] scale-75"></div>
+                <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=550&h=650&fit=crop" alt="Gaming Setup" class="relative w-full max-w-md rounded-3xl float-anim">
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Banner -->
+    <div class="bg-neon-500/5 border-y border-neon-500/10 py-3 overflow-hidden">
+        <div class="marquee-track">
+            <span class="text-neon-500/60 text-xs font-display font-bold tracking-widest mx-8">🎮 PLAYSTATION 5</span>
+            <span class="text-purp-400/60 text-xs font-display font-bold tracking-widest mx-8">⚡ XBOX SERIES X</span>
+            <span class="text-neon-500/60 text-xs font-display font-bold tracking-widest mx-8">🖥️ RTX 4090</span>
+            <span class="text-purp-400/60 text-xs font-display font-bold tracking-widest mx-8">🎯 NINTENDO SWITCH</span>
+            <span class="text-neon-500/60 text-xs font-display font-bold tracking-widest mx-8">🎧 STEELSERIES</span>
+            <span class="text-purp-400/60 text-xs font-display font-bold tracking-widest mx-8">⌨️ RAZER</span>
+            <span class="text-neon-500/60 text-xs font-display font-bold tracking-widest mx-8">🎮 PLAYSTATION 5</span>
+            <span class="text-purp-400/60 text-xs font-display font-bold tracking-widest mx-8">⚡ XBOX SERIES X</span>
+            <span class="text-neon-500/60 text-xs font-display font-bold tracking-widest mx-8">🖥️ RTX 4090</span>
+            <span class="text-purp-400/60 text-xs font-display font-bold tracking-widest mx-8">🎯 NINTENDO SWITCH</span>
+            <span class="text-neon-500/60 text-xs font-display font-bold tracking-widest mx-8">🎧 STEELSERIES</span>
+            <span class="text-purp-400/60 text-xs font-display font-bold tracking-widest mx-8">⌨️ RAZER</span>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <section class="py-20 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <p class="text-neon-500 text-sm font-semibold tracking-wider uppercase mb-3">Browse By Category</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Choose Your Arena</h2>
+                <div class="section-bar mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4" id="home-cats"></div>
+        </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="py-20 px-4 sm:px-6 bg-[#08080d]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-4">
+                <div><p class="text-neon-500 text-sm font-semibold tracking-wider uppercase mb-3">Hot Right Now</p><h2 class="font-display text-2xl sm:text-3xl font-bold">Featured Products</h2></div>
+                <button onclick="go('shop')" class="text-neon-500 hover:text-neon-400 font-medium text-sm flex items-center gap-1 transition-colors">View All <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+            </div>
+            <div id="feat-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger"></div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="feat-card glass rounded-2xl p-6 text-center"><div class="w-14 h-14 bg-neon-500/10 rounded-xl flex items-center justify-center mx-auto mb-4"><i data-lucide="truck" class="w-7 h-7 text-neon-500"></i></div><h3 class="font-semibold mb-2">Fast Delivery</h3><p class="text-gray-500 text-sm font-light">Express shipping 1-3 days</p></div>
+            <div class="feat-card glass rounded-2xl p-6 text-center"><div class="w-14 h-14 bg-purp-500/10 rounded-xl flex items-center justify-center mx-auto mb-4"><i data-lucide="shield-check" class="w-7 h-7 text-purp-400"></i></div><h3 class="font-semibold mb-2">Official Warranty</h3><p class="text-gray-500 text-sm font-light">Full manufacturer warranty</p></div>
+            <div class="feat-card glass rounded-2xl p-6 text-center"><div class="w-14 h-14 bg-amber-500/10 rounded-xl flex items-center justify-center mx-auto mb-4"><i data-lucide="rotate-ccw" class="w-7 h-7 text-amber-400"></i></div><h3 class="font-semibold mb-2">Easy Returns</h3><p class="text-gray-500 text-sm font-light">14-day return policy</p></div>
+            <div class="feat-card glass rounded-2xl p-6 text-center"><div class="w-14 h-14 bg-red-500/10 rounded-xl flex items-center justify-center mx-auto mb-4"><i data-lucide="headphones" class="w-7 h-7 text-red-400"></i></div><h3 class="font-semibold mb-2">24/7 Support</h3><p class="text-gray-500 text-sm font-light">Gamers helping gamers</p></div>
+        </div>
+    </section>
+
+    <!-- Deal Banner -->
+    <section class="py-16 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="relative rounded-3xl overflow-hidden neon-glow">
+                <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=1200&h=400&fit=crop" class="w-full h-64 sm:h-80 object-cover" alt="Deal">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+                <div class="absolute inset-0 flex items-center p-8 sm:p-12">
+                    <div class="max-w-md">
+                        <p class="text-neon-500 text-sm font-display font-bold tracking-wider uppercase mb-2">Limited Time Offer</p>
+                        <h3 class="font-display text-2xl sm:text-4xl font-bold mb-3">RTX 4090<br><span class="gradient-neon-text">20% OFF</span></h3>
+                        <p class="text-gray-400 text-sm mb-5">The ultimate GPU for 4K gaming. Offer ends soon!</p>
+                        <button onclick="go('shop')" class="btn-neon font-semibold px-6 py-3 rounded-full text-sm">Shop Deal →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="py-20 px-4 sm:px-6 bg-[#08080d]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14"><p class="text-neon-500 text-sm font-semibold tracking-wider uppercase mb-3">Reviews</p><h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Gamers Love Us</h2><div class="section-bar mx-auto"></div></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="review-card glass rounded-2xl p-6"><div class="flex gap-0.5 text-amber-400 text-sm mb-4">★★★★★</div><p class="text-gray-300 font-light leading-relaxed mb-5">"Best gaming store I've ever dealt with. Got my PS5 Pro next day. The prices are unbeatable and the support team actually knows about gaming!"</p><div class="flex items-center gap-3"><div class="w-10 h-10 bg-neon-500/20 rounded-full flex items-center justify-center text-neon-500 font-bold text-sm">O</div><div><p class="font-medium text-sm">Omar El-Masry</p><p class="text-gray-500 text-xs">PS5 Pro Buyer</p></div></div></div>
+                <div class="review-card glass rounded-2xl p-6"><div class="flex gap-0.5 text-amber-400 text-sm mb-4">★★★★★</div><p class="text-gray-300 font-light leading-relaxed mb-5">"Built my entire PC from NEXUS parts. RTX 4080, Ryzen 7, 32GB RAM — everything arrived perfectly packaged. My FPS went through the roof!"</p><div class="flex items-center gap-3"><div class="w-10 h-10 bg-purp-500/20 rounded-full flex items-center justify-center text-purp-400 font-bold text-sm">Y</div><div><p class="font-medium text-sm">Yassin Ahmed</p><p class="text-gray-500 text-xs">PC Builder</p></div></div></div>
+                <div class="review-card glass rounded-2xl p-6"><div class="flex gap-0.5 text-amber-400 text-sm mb-4">★★★★★</div><p class="text-gray-300 font-light leading-relaxed mb-5">"Ordered a Razer headset and it arrived with a free gaming mouse pad! The little extras make NEXUS special. 10/10 would buy again."</p><div class="flex items-center gap-3"><div class="w-10 h-10 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 font-bold text-sm">M</div><div><p class="font-medium text-sm">Mona Khaled</p><p class="text-gray-500 text-xs">Accessory Buyer</p></div></div></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ==================== SHOP ==================== -->
+<div id="page-shop" class="page">
+    <section class="pt-28 pb-24 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12"><p class="text-neon-500 text-sm font-semibold tracking-wider uppercase mb-3">Full Catalog</p><h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Shop All</h2><div class="section-bar mx-auto"></div></div>
+            <div class="flex flex-col sm:flex-row gap-4 mb-10 items-center justify-between">
+                <div class="flex flex-wrap justify-center gap-2" id="cat-filters"></div>
+                <div class="flex items-center gap-3">
+                    <div class="relative"><i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i><input type="text" id="s-input" oninput="renderShop()" placeholder="Search games..." class="bg-white/5 border border-white/6 rounded-full pl-10 pr-4 py-2.5 text-white text-sm placeholder-gray-500 w-48"></div>
+                    <select id="s-sort" onchange="renderShop()" class="bg-white/5 border border-white/6 rounded-full px-4 py-2.5 text-gray-300 text-sm appearance-none cursor-pointer"><option value="default" class="bg-[#0a0a10]">Sort By</option><option value="price-asc" class="bg-[#0a0a10]">Price: Low→High</option><option value="price-desc" class="bg-[#0a0a10]">Price: High→Low</option><option value="rating" class="bg-[#0a0a10]">Top Rated</option><option value="name" class="bg-[#0a0a10]">Name A-Z</option></select>
+                </div>
+            </div>
+            <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 stagger"></div>
+            <div id="shop-empty" class="hidden text-center py-20"><i data-lucide="ghost" class="w-16 h-16 text-gray-600 mx-auto mb-4"></i><p class="text-gray-400 text-lg">No products found. Game Over!</p></div>
+        </div>
+    </section>
+</div>
+
+<!-- ==================== CART ==================== -->
+<div id="page-cart" class="page">
+    <section class="pt-28 pb-24 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12"><p class="text-neon-500 text-sm font-semibold tracking-wider uppercase mb-3">Your Loot</p><h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Shopping Cart</h2><div class="section-bar mx-auto"></div></div>
+            <div id="cart-box"></div>
+        </div>
+    </section>
+</div>
+
+<!-- ==================== CHECKOUT ==================== -->
+<div id="page-checkout" class="page">
+    <section class="pt-28 pb-24 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12"><p class="text-neon-500 text-sm font-semibold tracking-wider uppercase mb-3">Final Stage</p><h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Checkout</h2><div class="section-bar mx-auto"></div></div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+                <div class="lg:col-span-3">
+                    <form id="ck-form" onsubmit="doCheckout(event)" class="glass rounded-2xl p-6 sm:p-8">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2"><i data-lucide="map-pin" class="w-5 h-5 text-neon-500"></i> Shipping Info</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div><label class="block text-sm text-gray-400 mb-1.5">Full Name *</label><input type="text" id="f-name" required class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm" placeholder="Gamertag IRL"></div>
+                            <div><label class="block text-sm text-gray-400 mb-1.5">Phone *</label><input type="tel" id="f-phone" required class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm" placeholder="+20 1XX XXX XXXX"></div>
+                            <div class="sm:col-span-2"><label class="block text-sm text-gray-400 mb-1.5">Email *</label><input type="email" id="f-email" required class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm" placeholder="gamer@email.com"></div>
+                            <div class="sm:col-span-2"><label class="block text-sm text-gray-400 mb-1.5">Address *</label><input type="text" id="f-addr" required class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm" placeholder="Street, Building, Floor"></div>
+                            <div><label class="block text-sm text-gray-400 mb-1.5">City *</label><select id="f-city" required class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm appearance-none cursor-pointer"><option value="" class="bg-[#0a0a10]">Select</option><option value="Cairo" class="bg-[#0a0a10]">Cairo</option><option value="Giza" class="bg-[#0a0a10]">Giza</option><option value="Alexandria" class="bg-[#0a0a10]">Alexandria</option><option value="Other" class="bg-[#0a0a10]">Other</option></select></div>
+                            <div><label class="block text-sm text-gray-400 mb-1.5">Payment</label><select id="f-pay" class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm appearance-none cursor-pointer"><option value="COD" class="bg-[#0a0a10]">Cash on Delivery</option><option value="Card" class="bg-[#0a0a10]">Credit Card</option><option value="Wallet" class="bg-[#0a0a10]">E-Wallet</option></select></div>
+                            <div class="sm:col-span-2"><label class="block text-sm text-gray-400 mb-1.5">Notes</label><textarea id="f-notes" rows="2" class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm resize-none" placeholder="Special delivery instructions..."></textarea></div>
+                        </div>
+                        <button type="submit" class="btn-neon w-full font-semibold py-4 rounded-full mt-6 text-base flex items-center justify-center gap-2"><i data-lucide="lock" class="w-5 h-5"></i> Place Order</button>
+                    </form>
+                </div>
+                <div class="lg:col-span-2">
+                    <div class="glass rounded-2xl p-6 sm:p-8 sticky top-28">
+                        <h3 class="text-lg font-bold mb-5">Order Summary</h3>
+                        <div id="ck-items" class="space-y-3 max-h-56 overflow-y-auto mb-4"></div>
+                        <div class="border-t border-white/6 pt-4 space-y-2.5 text-sm">
+                            <div class="flex justify-between"><span class="text-gray-400">Subtotal</span><span id="ck-sub">$0</span></div>
+                            <div class="flex justify-between"><span class="text-gray-400">Shipping</span><span id="ck-ship">$0</span></div>
+                            <div class="flex justify-between"><span class="text-gray-400">Tax (14%)</span><span id="ck-tax">$0</span></div>
+                            <div class="border-t border-white/6 pt-3 flex justify-between text-lg font-bold"><span>Total</span><span class="gradient-neon-text" id="ck-total">$0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ==================== ABOUT ==================== -->
+<div id="page-about" class="page">
+    <section class="relative h-[45vh] min-h-[350px] flex items-end overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1920&h=800&fit=crop" alt="About" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-black/50 to-transparent"></div>
+        <div class="relative z-10 p-8 sm:p-12 max-w-7xl mx-auto w-full"><p class="text-neon-500 text-sm font-display font-bold tracking-wider uppercase mb-3">Our Story</p><h1 class="font-display text-4xl sm:text-5xl font-bold">About NEXUS</h1></div>
+    </section>
+    <section class="py-24 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <div class="section-bar mb-6"></div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">Built by <span class="gradient-neon-text">Gamers</span>, For Gamers</h2>
+                <p class="text-gray-400 font-light leading-relaxed mb-5">NEXUS was founded in 2021 by a group of hardcore gamers who were tired of overpriced hardware and unreliable sellers. We knew the gaming community deserved better.</p>
+                <p class="text-gray-400 font-light leading-relaxed mb-5">From day one, our mission has been simple: provide authentic gaming products at fair prices, with the kind of customer service that actually understands what you need. Whether you're building a $5,000 rig or buying your first controller, we treat every order with the same level of care.</p>
+                <p class="text-gray-400 font-light leading-relaxed mb-8">Today, with over 80,000 customers and partnerships with all major brands, NEXUS has become the go-to gaming destination in the region.</p>
+                <div class="grid grid-cols-2 gap-5">
+                    <div class="glass rounded-xl p-5 neon-glow"><p class="text-2xl font-bold text-neon-500">100%</p><p class="text-gray-500 text-sm">Authentic Products</p></div>
+                    <div class="glass rounded-xl p-5 purp-glow"><p class="text-2xl font-bold text-purp-400">Same Day</p><p class="text-gray-500 text-sm">Cairo Delivery</p></div>
+                </div>
+            </div>
+            <div class="relative"><img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600&h=700&fit=crop" alt="Gaming" class="rounded-2xl w-full h-[520px] object-cover"><div class="absolute -bottom-5 -left-5 glass-strong rounded-2xl p-5 hidden sm:block"><p class="text-3xl font-bold gradient-neon-text">4+</p><p class="text-gray-400 text-sm">Years of Gaming</p></div></div>
+        </div>
+    </section>
+    <section class="py-20 px-4 sm:px-6 bg-[#08080d]">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div><p class="text-4xl md:text-5xl font-bold gradient-neon-text mb-2">80K+</p><p class="text-gray-500 text-sm">Happy Gamers</p></div>
+            <div><p class="text-4xl md:text-5xl font-bold gradient-neon-text mb-2">10K+</p><p class="text-gray-500 text-sm">Products</p></div>
+            <div><p class="text-4xl md:text-5xl font-bold gradient-neon-text mb-2">30+</p><p class="text-gray-500 text-sm">Brand Partners</p></div>
+            <div><p class="text-4xl md:text-5xl font-bold gradient-neon-text mb-2">4.9★</p><p class="text-gray-500 text-sm">Avg Rating</p></div>
+        </div>
+    </section>
+    <section class="py-24 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14"><p class="text-neon-500 text-sm font-semibold tracking-wider uppercase mb-3">Why NEXUS</p><h2 class="font-display text-2xl sm:text-3xl font-bold">The NEXUS Advantage</h2></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass rounded-2xl p-8 text-center hover:border-neon-500/20 transition-all duration-500"><div class="w-16 h-16 bg-neon-500/10 rounded-2xl flex items-center justify-center mx-auto mb-5"><i data-lucide="badge-check" class="w-8 h-8 text-neon-500"></i></div><h3 class="text-lg font-bold mb-3">100% Authentic</h3><p class="text-gray-500 font-light text-sm leading-relaxed">Every product sourced from official distributors. Zero fakes, guaranteed.</p></div>
+                <div class="glass rounded-2xl p-8 text-center hover:border-purp-500/20 transition-all duration-500"><div class="w-16 h-16 bg-purp-500/10 rounded-2xl flex items-center justify-center mx-auto mb-5"><i data-lucide="zap" class="w-8 h-8 text-purp-400"></i></div><h3 class="text-lg font-bold mb-3">Price Match</h3><p class="text-gray-500 font-light text-sm leading-relaxed">Found it cheaper elsewhere? We'll match it. No questions asked.</p></div>
+                <div class="glass rounded-2xl p-8 text-center hover:border-amber-500/20 transition-all duration-500"><div class="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center mx-auto mb-5"><i data-lucide="users" class="w-8 h-8 text-amber-400"></i></div><h3 class="text-lg font-bold mb-3">Gamer Community</h3><p class="text-gray-500 font-light text-sm leading-relaxed">Join 50K+ members for exclusive deals, tournaments, and giveaways.</p></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ==================== CONTACT ==================== -->
+<div id="page-contact" class="page">
+    <section class="relative h-[40vh] min-h-[300px] flex items-end overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=1920&h=600&fit=crop" alt="Contact" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-black/50 to-transparent"></div>
+        <div class="relative z-10 p-8 sm:p-12 max-w-7xl mx-auto w-full"><p class="text-neon-500 text-sm font-display font-bold tracking-wider uppercase mb-3">Get In Touch</p><h1 class="font-display text-4xl sm:text-5xl font-bold">Contact Us</h1></div>
+    </section>
+    <section class="py-24 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+                <div class="glass rounded-2xl p-6 text-center hover:border-neon-500/20 transition-all"><div class="w-12 h-12 bg-neon-500/10 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="map-pin" class="w-6 h-6 text-neon-500"></i></div><h4 class="font-semibold text-sm mb-1">Visit Us</h4><p class="text-gray-500 text-sm">Mall of Arabia, 6th Oct, Giza</p></div>
+                <div class="glass rounded-2xl p-6 text-center hover:border-purp-500/20 transition-all"><div class="w-12 h-12 bg-purp-500/10 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="phone" class="w-6 h-6 text-purp-400"></i></div><h4 class="font-semibold text-sm mb-1">Call Us</h4><p class="text-gray-500 text-sm">+20 100 555 1234</p></div>
+                <div class="glass rounded-2xl p-6 text-center hover:border-amber-500/20 transition-all"><div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="mail" class="w-6 h-6 text-amber-400"></i></div><h4 class="font-semibold text-sm mb-1">Email</h4><p class="text-gray-500 text-sm">support@nexusgaming.com</p></div>
+                <div class="glass rounded-2xl p-6 text-center hover:border-red-500/20 transition-all"><div class="w-12 h-12 bg-red-500/10 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="clock" class="w-6 h-6 text-red-400"></i></div><h4 class="font-semibold text-sm mb-1">Hours</h4><p class="text-gray-500 text-sm">Daily: 11 AM – 12 AM</p></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="glass rounded-2xl p-6 sm:p-8">
+                    <h3 class="text-xl font-bold mb-6">Send a Message</h3>
+                    <form onsubmit="event.preventDefault();toast('Message sent! We\'ll reply ASAP. 🎮');this.reset()">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                            <div><label class="block text-sm text-gray-400 mb-1.5">Name *</label><input type="text" required class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm" placeholder="Your name"></div>
+                            <div><label class="block text-sm text-gray-400 mb-1.5">Email *</label><input type="email" required class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm" placeholder="your@email.com"></div>
+                        </div>
+                        <div class="mb-4"><label class="block text-sm text-gray-400 mb-1.5">Subject</label><input type="text" class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm" placeholder="What's up?"></div>
+                        <div class="mb-6"><label class="block text-sm text-gray-400 mb-1.5">Message *</label><textarea required rows="5" class="w-full bg-white/5 border border-white/6 rounded-xl px-4 py-3 text-white text-sm resize-none" placeholder="Tell us what you need..."></textarea></div>
+                        <button type="submit" class="btn-neon font-semibold px-8 py-3 rounded-full w-full sm:w-auto">Send Message</button>
+                    </form>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-white/6 min-h-[400px]"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3452.8!2d31.0207!3d30.0594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDAzJzMzLjgiTiAzMcKwMDEnMTQuNSJF!5e0!3m2!1sen!2seg!4v1" width="100%" height="100%" style="border:0;min-height:400px" allowfullscreen loading="lazy"></iframe></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="border-t border-white/5 bg-[#050508]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+                <div class="flex items-center gap-2 mb-4"><i data-lucide="gamepad-2" class="w-6 h-6 text-neon-500"></i><span class="font-display font-bold text-lg neon-text">NEXUS</span></div>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">Your premium gaming destination. Consoles, games, PC parts, and peripherals — all authentic, all fair-priced.</p>
+                <div class="flex gap-3 mt-6">
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-gray-400 hover:bg-neon-500 hover:text-black transition-all"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-gray-400 hover:bg-neon-500 hover:text-black transition-all"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-gray-400 hover:bg-neon-500 hover:text-black transition-all"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-gray-400 hover:bg-neon-500 hover:text-black transition-all"><i data-lucide="twitch" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+            <div><h4 class="font-bold mb-4 text-sm">Quick Links</h4><ul class="space-y-2.5"><li><a onclick="go('home')" class="text-gray-500 hover:text-neon-500 text-sm cursor-pointer transition-colors">Home</a></li><li><a onclick="go('shop')" class="text-gray-500 hover:text-neon-500 text-sm cursor-pointer transition-colors">Shop</a></li><li><a onclick="go('about')" class="text-gray-500 hover:text-neon-500 text-sm cursor-pointer transition-colors">About</a></li><li><a onclick="go('contact')" class="text-gray-500 hover:text-neon-500 text-sm cursor-pointer transition-colors">Contact</a></li></ul></div>
+            <div><h4 class="font-bold mb-4 text-sm">Categories</h4><ul class="space-y-2.5" id="foot-cats"></ul></div>
+            <div><h4 class="font-bold mb-4 text-sm">Support</h4><ul class="space-y-2.5"><li><a href="#" class="text-gray-500 hover:text-neon-500 text-sm transition-colors">FAQ</a></li><li><a href="#" class="text-gray-500 hover:text-neon-500 text-sm transition-colors">Warranty</a></li><li><a href="#" class="text-gray-500 hover:text-neon-500 text-sm transition-colors">Returns</a></li><li><a href="#" class="text-gray-500 hover:text-neon-500 text-sm transition-colors">Shipping</a></li></ul></div>
+        </div>
+        <div class="border-t border-white/5 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-gray-600 text-sm">&copy; 2025 NEXUS Gaming. All rights reserved.</p>
+            <p class="text-gray-700 text-xs">🎮 GG WP</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ==================== JS ==================== -->
+<script>
+const products=[
+{id:1,name:"PlayStation 5 Pro",price:699,oldPrice:799,category:"Consoles",image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=500&h=500&fit=crop",desc:"Next-gen gaming with enhanced GPU, 2TB SSD, Ray Tracing, 8K support. Includes DualSense Edge controller.",featured:true,rating:4.9,reviews:567,stock:true,platform:"PS5"},
+{id:2,name:"Xbox Series X",price:499,oldPrice:null,category:"Consoles",image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=500&h=500&fit=crop",desc:"12 TFLOPS GPU, 1TB Custom SSD, 4K@120fps, Quick Resume, Game Pass included.",featured:true,rating:4.8,reviews:423,stock:true,platform:"XBOX"},
+{id:3,name:"Nintendo Switch OLED",price:349,oldPrice:379,category:"Consoles",image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=500&h=500&fit=crop",desc:"7\" OLED screen, 64GB storage, enhanced audio, wide adjustable stand, dock included.",featured:false,rating:4.7,reviews:389,stock:true,platform:"Switch"},
+{id:4,name:"PS5 DualSense Edge",price:109,oldPrice:129,category:"Peripherals",image:"https://images.unsplash.com/photo-1600803907087-593757ec39fd?w=500&h=500&fit=crop",desc:"Pro controller with adaptive triggers, haptic feedback, back paddles, customizable profiles.",featured:true,rating:4.8,reviews:234,stock:true,platform:"PS5"},
+{id:5,name:"Xbox Elite Series 2",price:149,oldPrice:179,category:"Peripherals",image:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=500&h=500&fit=crop",desc:"Premium controller with hair trigger locks, paddle buttons, USB-C, up to 40h battery.",featured:false,rating:4.7,reviews:198,stock:true,platform:"XBOX"},
+{id:6,name:"Razer BlackWidow V4",price:169,oldPrice:199,category:"Peripherals",image:"https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=500&h=500&fit=crop",desc:"Mechanical RGB keyboard, Green switches, magnetic wrist rest, 8000Hz polling rate.",featured:true,rating:4.6,reviews:312,stock:true,platform:"PC"},
+{id:7,name:"Logitech G Pro X 2",price:249,oldPrice:279,category:"Peripherals",image:"https://images.unsplash.com/photo-1599669454699-248893623440?w=500&h=500&fit=crop",desc:"Wireless gaming headset, 50mm drivers, active noise cancellation, 50h battery life.",featured:true,rating:4.8,reviews:445,stock:true,platform:"Multi"},
+{id:8,name:"SteelSeries Arctis Nova 7",price:179,oldPrice:null,category:"Peripherals",image:"https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&h=500&fit=crop",desc:"Wireless headset, Hi-Res audio, ANC, Discord certified mic, simultaneous 2.4GHz + Bluetooth.",featured:false,rating:4.7,reviews:267,stock:true,platform:"Multi"},
+{id:9,name:"NVIDIA RTX 4090",price:1599,oldPrice:1899,category:"PC Components",image:"https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&h=500&fit=crop",desc:"24GB GDDR6X, 16384 CUDA cores, 450W TDP, 8K gaming, DLSS 3.0, Ray Tracing.",featured:true,rating:5.0,reviews:389,stock:false,platform:"PC"},
+{id:10,name:"AMD Ryzen 7 7800X3D",price:399,oldPrice:449,category:"PC Components",image:"https://images.unsplash.com/photo-1555617981-dac3880eac6e?w=500&h=500&fit=crop",desc:"8-core/16-thread, 3D V-Cache, 104MB cache, AM5 socket, best gaming CPU.",featured:true,rating:4.9,reviews:278,stock:true,platform:"PC"},
+{id:11,name:"Corsair DDR5 32GB",price:129,oldPrice:149,category:"PC Components",image:"https://images.unsplash.com/photo-1562976540-1502c2145186?w=500&h=500&fit=crop",desc:"2x16GB DDR5-6000, RGB, low latency CL30, AMD EXPO & Intel XMP ready.",featured:false,rating:4.6,reviews:456,stock:true,platform:"PC"},
+{id:12,name:"Samsung 990 Pro 2TB",price:189,oldPrice:219,category:"PC Components",image:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500&h=500&fit=crop",desc:"NVMe Gen4 SSD, 7450MB/s read, 6900MB/s write, with heatsink.",featured:false,rating:4.8,reviews:334,stock:true,platform:"PC"},
+{id:13,name:"GTA VI",price:69,oldPrice:null,category:"Games",image:"https://images.unsplash.com/photo-1533228876829-65c94e7b5025?w=500&h=500&fit=crop",desc:"The most anticipated game of the decade. Open world action in a reimagined Vice City. PS5/Xbox.",featured:true,rating:5.0,reviews:1234,stock:true,platform:"PS5"},
+{id:14,name:"Elden Ring DLC",price:39,oldPrice:null,category:"Games",image:"https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=500&h=500&fit=crop",desc:"Shadow of the Erdtree expansion. New areas, bosses, weapons, and story. PS5/Xbox/PC.",featured:true,rating:4.9,reviews:876,stock:true,platform:"Multi"},
+{id:15,name:"Spider-Man 2",price:59,oldPrice:69,category:"Games",image:"https://images.unsplash.com/photo-1605379399642-870262d3d051?w=500&h=500&fit=crop",desc:"Swing through Marvel's New York as Peter & Miles. PS5 exclusive, DualSense features.",featured:false,rating:4.8,reviews:567,stock:true,platform:"PS5"},
+{id:16,name:"Starfield",price:49,oldPrice:69,category:"Games",image:"https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=500&h=500&fit=crop",desc:"Bethesda's space RPG. Explore 1000+ planets, build ships, forge your path. Xbox/PC.",featured:false,rating:4.3,reviews:445,stock:true,platform:"XBOX"},
+{id:17,name:"Zelda: TotK",price:49,oldPrice:59,category:"Games",image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=500&h=500&fit=crop&sat=-50",desc:"The Legend of Zelda: Tears of the Kingdom. Sequel to BotW, new abilities, sky islands.",featured:true,rating:5.0,reviews:987,stock:true,platform:"Switch"},
+{id:18,name:"Razer DeathAdder V3",price:69,oldPrice:79,category:"Peripherals",image:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=500&h=500&fit=crop",desc:"Ultra-lightweight 63g, 30K DPI optical sensor, optical switches, 90h battery.",featured:false,rating:4.7,reviews:345,stock:true,platform:"PC"},
+{id:19,name:"ASUS ROG Swift OLED",price:899,oldPrice:1099,category:"PC Components",image:"https://images.unsplash.com/photo-1585792180666-f7347c490ee2?w=500&h=500&fit=crop",desc:"27\" QHD OLED, 240Hz, 0.03ms response, G-Sync, USB-C, custom heatsink.",featured:false,rating:4.9,reviews:189,stock:false,platform:"PC"},
+{id:20,name:"GameSir T4 Kaleid",price:49,oldPrice:null,category:"Peripherals",image:"https://images.unsplash.com/photo-1600803907087-593757ec39fd?w=500&h=500&fit=crop&sat=-100",desc:"Hall effect joysticks, RGB, programmable buttons, multi-platform, turbo function.",featured:false,rating:4.4,reviews:212,stock:true,platform:"Multi"}
+];
+
+const catImgs={Consoles:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=400&h=250&fit=crop","PC Components":"https://images.unsplash.com/photo-1591488320449-011701bb6704?w=400&h=250&fit=crop",Peripherals:"https://images.unsplash.com/photo-1599669454699-248893623440?w=400&h=250&fit=crop",Games:"https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&h=250&fit=crop"};
+const catEmojis={Consoles:"🎮","PC Components":"🖥️",Peripherals:"🎯",Games:"💿"};
+const cats=["All",...new Set(products.map(p=>p.category))];
+let activeCat="All";
+let cart=JSON.parse(localStorage.getItem('nexus_cart'))||[];
+
+function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));const t=document.getElementById('page-'+p);if(t)t.classList.add('active');document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));const nl=document.querySelector(`.nav-link[data-n="${p}"]`);if(nl)nl.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(p==='shop'){renderCatFilters();renderShop()}if(p==='cart')renderCart();if(p==='checkout')renderCheckout();lucide.createIcons()}
+
+function openDrawer(){document.getElementById('mob-overlay').classList.remove('hidden');document.getElementById('mob-drawer').classList.remove('closed');document.getElementById('mob-drawer').classList.add('open');document.body.style.overflow='hidden'}
+function closeDrawer(){document.getElementById('mob-overlay').classList.add('hidden');document.getElementById('mob-drawer').classList.remove('open');document.getElementById('mob-drawer').classList.add('closed');document.body.style.overflow=''}
+
+function toast(msg,type='success'){const c=document.getElementById('toast-box'),t=document.createElement('div');const cls={success:'border-neon-500/40 bg-neon-500/10',error:'border-red-500/40 bg-red-500/10',info:'border-purp-500/40 bg-purp-500/10'};const ico={success:'check-circle',error:'alert-circle',info:'info'};const icl={success:'text-neon-500',error:'text-red-400',info:'text-purp-400'};t.className=`toast-enter pointer-events-auto flex items-center gap-3 px-5 py-3 rounded-xl border ${cls[type]} backdrop-blur-md min-w-[280px]`;t.innerHTML=`<i data-lucide="${ico[type]}" class="w-5 h-5 ${icl[type]} flex-shrink-0"></i><span class="text-sm">${msg}</span>`;c.appendChild(t);lucide.createIcons();setTimeout(()=>{t.classList.remove('toast-enter');t.classList.add('toast-exit');setTimeout(()=>t.remove(),300)},3000)}
+
+function pCard(p){
+    const disc=p.oldPrice?Math.round((1-p.price/p.oldPrice)*100):0;
+    const platColors={PS5:'bg-blue-500/20 text-blue-400',XBOX:'bg-green-500/20 text-green-400',Switch:'bg-red-500/20 text-red-400',PC:'bg-purp-500/20 text-purp-400',Multi:'bg-neon-500/20 text-neon-500'};
+    return`<div class="product-card glass rounded-2xl overflow-hidden cursor-pointer" onclick="openPM(${p.id})">
+        <div class="relative h-48 overflow-hidden bg-gradient-to-b from-white/[.015] to-transparent flex items-center justify-center p-5">
+            <img src="${p.image}" alt="${p.name}" class="p-img max-h-full max-w-full object-contain drop-shadow-2xl" loading="lazy">
+            ${disc?`<span class="absolute top-3 left-3 bg-red-500 text-white tag font-bold px-2 py-0.5 rounded">-${disc}%</span>`:''}
+            ${p.featured?`<span class="absolute top-3 right-3 bg-neon-500/20 text-neon-500 tag font-bold px-2 py-0.5 rounded border border-neon-500/30">🔥 HOT</span>`:''}
+            ${!p.stock?`<div class="absolute inset-0 bg-black/60 flex items-center justify-center"><span class="bg-red-500/90 text-white text-xs font-bold px-4 py-1.5 rounded-full">SOLD OUT</span></div>`:''}
+            <span class="platform-badge absolute bottom-3 left-3 ${platColors[p.platform]||''}">${p.platform}</span>
+        </div>
+        <div class="p-4">
+            <h3 class="font-semibold text-sm mb-1.5 line-clamp-2 leading-snug">${p.name}</h3>
+            <div class="flex items-center gap-1.5 mb-3"><span class="text-amber-400 text-xs">★</span><span class="text-gray-500 text-xs">${p.rating} (${p.reviews})</span></div>
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2"><span class="text-white font-bold">$${p.price}</span>${p.oldPrice?`<span class="old-price text-xs">$${p.oldPrice}</span>`:''}</div>
+                ${p.stock?`<button onclick="event.stopPropagation();addCart(${p.id})" class="bg-neon-500 text-black p-2 rounded-full hover:bg-neon-400 transition-colors"><i data-lucide="plus" class="w-4 h-4"></i></button>`:`<button class="bg-gray-700 text-gray-500 p-2 rounded-full cursor-not-allowed"><i data-lucide="plus" class="w-4 h-4"></i></button>`}
+            </div>
+        </div>
+    </div>`;
+}
+
+function renderHomeCats(){document.getElementById('home-cats').innerHTML=Object.keys(catImgs).map(c=>{const cnt=products.filter(p=>p.category===c).length;return`<div onclick="go('shop');setTimeout(()=>setCat('${c}'),100)" class="glass rounded-2xl overflow-hidden cursor-pointer group hover:border-neon-500/30 transition-all"><div class="relative h-28 overflow-hidden"><img src="${catImgs[c]}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"><div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-black/50 to-transparent"></div><div class="absolute bottom-3 left-3"><p class="text-xs">${catEmojis[c]}</p><p class="font-bold text-sm">${c}</p><p class="text-gray-400 text-xs">${cnt} items</p></div></div></div>`}).join('');lucide.createIcons()}
+
+function renderFeatured(){document.getElementById('feat-grid').innerHTML=products.filter(p=>p.featured).slice(0,8).map(p=>pCard(p)).join('');lucide.createIcons()}
+
+function renderCatFilters(){document.getElementById('cat-filters').innerHTML=cats.map(c=>`<button onclick="setCat('${c}')" class="cat-btn px-4 py-2 rounded-full text-sm border border-white/6 text-gray-400 hover:text-white hover:border-white/20 ${c===activeCat?'active':''}">${c==='All'?'🎮 All':(catEmojis[c]||'')+c}</button>`).join('')}
+function setCat(c){activeCat=c;renderCatFilters();renderShop()}
+
+function renderShop(){
+    const q=(document.getElementById('s-input')?.value||'').toLowerCase(),sort=document.getElementById('s-sort')?.value||'default';
+    let f=products;
+    if(activeCat!=='All')f=f.filter(p=>p.category===activeCat);
+    if(q)f=f.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.platform.toLowerCase().includes(q));
+    if(sort==='price-asc')f=[...f].sort((a,b)=>a.price-b.price);
+    if(sort==='price-desc')f=[...f].sort((a,b)=>b.price-a.price);
+    if(sort==='rating')f=[...f].sort((a,b)=>b.rating-a.rating);
+    if(sort==='name')f=[...f].sort((a,b)=>a.name.localeCompare(b.name));
+    const g=document.getElementById('shop-grid'),e=document.getElementById('shop-empty');
+    if(!f.length){g.innerHTML='';e.classList.remove('hidden')}else{e.classList.add('hidden');g.innerHTML=f.map(p=>pCard(p)).join('')}
+    lucide.createIcons();
+}
+
+function openPM(id){
+    const p=products.find(x=>x.id===id);if(!p)return;
+    const disc=p.oldPrice?Math.round((1-p.price/p.oldPrice)*100):0;
+    const stars='★'.repeat(Math.floor(p.rating))+(p.rating%1>=.5?'½':'');
+    const platColors={PS5:'bg-blue-500/20 text-blue-400 border-blue-500/30',XBOX:'bg-green-500/20 text-green-400 border-green-500/30',Switch:'bg-red-500/20 text-red-400 border-red-500/30',PC:'bg-purp-500/20 text-purp-400 border-purp-500/30',Multi:'bg-neon-500/20 text-neon-500 border-neon-500/30'};
+    document.getElementById('pm-body').innerHTML=`
+    <div class="relative"><button onclick="closePM()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-black/70 transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div class="h-64 sm:h-72 bg-gradient-to-b from-white/[.02] to-transparent flex items-center justify-center p-8"><img src="${p.image}" alt="${p.name}" class="max-h-full max-w-full object-contain drop-shadow-2xl"></div></div>
+    <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-3">
+            <div><div class="flex items-center gap-2 mb-2"><span class="platform-badge ${platColors[p.platform]||''} border">${p.platform}</span><span class="text-gray-500 text-xs">${p.category}</span></div><h2 class="text-2xl font-bold">${p.name}</h2></div>
+            <div class="text-right"><div class="flex items-center gap-2 justify-end">${disc?`<span class="bg-red-500 text-white tag font-bold px-2 py-0.5 rounded">-${disc}%</span>`:''}</div><div class="flex items-center gap-2 mt-1"><span class="text-white font-bold text-2xl">$${p.price}</span>${p.oldPrice?`<span class="old-price">$${p.oldPrice}</span>`:''}</div></div>
+        </div>
+        <div class="flex items-center gap-3 mb-4"><div class="flex gap-0.5 text-amber-400 text-sm">${stars}</div><span class="text-gray-400 text-sm">${p.rating} (${p.reviews} reviews)</span></div>
+        <p class="text-gray-400 font-light leading-relaxed mb-5">${p.desc}</p>
+        <div class="flex items-center gap-2 mb-6">
+            ${p.stock?`<span class="text-xs text-green-400 bg-green-500/10 px-2.5 py-1 rounded-full flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span>In Stock</span>`:`<span class="text-xs text-red-400 bg-red-500/10 px-2.5 py-1 rounded-full flex items-center gap-1"><span class="w-1.5 h-1.5 bg-red-400 rounded-full"></span>Out of Stock</span>`}
+            <span class="text-xs text-gray-400 bg-white/5 px-2.5 py-1 rounded-full flex items-center gap-1"><i data-lucide="shield-check" class="w-3 h-3"></i>Warranty</span>
+        </div>
+        <div class="flex gap-3">${p.stock?`<button onclick="addCart(${p.id});closePM()" class="btn-neon flex-1 font-semibold py-3.5 rounded-full flex items-center justify-center gap-2"><i data-lucide="shopping-cart" class="w-5 h-5"></i>Add to Cart</button>`:`<button disabled class="flex-1 bg-gray-700 text-gray-500 font-semibold py-3.5 rounded-full cursor-not-allowed">Sold Out</button>`}<button onclick="closePM()" class="flex-1 btn-outline font-medium py-3.5 rounded-full">Close</button></div>
+    </div>`;
+    document.getElementById('p-modal').classList.remove('hidden');document.body.style.overflow='hidden';lucide.createIcons();
+}
+function closePM(){document.getElementById('p-modal').classList.add('hidden');document.body.style.overflow=''}
+
+function save(){localStorage.setItem('nexus_cart',JSON.stringify(cart));updBadge()}
+function updBadge(){const c=cart.reduce((s,i)=>s+i.qty,0);const b=document.getElementById('cart-badge'),m=document.getElementById('mob-badge');if(c>0){b.textContent=c;b.classList.remove('hidden');b.classList.add('badge-bounce');setTimeout(()=>b.classList.remove('badge-bounce'),300)}else b.classList.add('hidden');m.textContent=c}
+function addCart(id){const p=products.find(x=>x.id===id);if(!p||!p.stock)return;const e=cart.find(i=>i.id===id);if(e)e.qty++;else cart.push({id:p.id,name:p.name,price:p.price,oldPrice:p.oldPrice,image:p.image,qty:1});save();toast(`${p.name} added to cart! 🎮`)}
+function rmCart(id){const i=cart.find(x=>x.id===id);cart=cart.filter(x=>x.id!==id);save();renderCart();if(i)toast(`${i.name} removed.`,'info')}
+function updQty(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<=0){rmCart(id);return}save();renderCart()}
+function sub(){return cart.reduce((s,i)=>s+i.price*i.qty,0)}
+
+function renderCart(){
+    const box=document.getElementById('cart-box');
+    if(!cart.length){box.innerHTML=`<div class="text-center py-20"><div class="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6"><i data-lucide="gamepad-2" class="w-12 h-12 text-gray-600"></i></div><h3 class="text-xl font-bold mb-2">Cart is empty</h3><p class="text-gray-500 mb-8">Time to fill it with epic loot!</p><button onclick="go('shop')" class="btn-neon font-semibold px-8 py-3 rounded-full">Browse Games</button></div>`;lucide.createIcons();return}
+    const s=sub(),ship=s>=75?0:7.99,tax=s*.14,tot=s+ship+tax;
+    box.innerHTML=`<div class="space-y-4 mb-8">${cart.map(i=>`<div class="glass rounded-2xl p-4 flex gap-4 items-center animate-fade">
+        <img src="${i.image}" alt="${i.name}" class="w-20 h-20 rounded-xl object-contain bg-white/[.02] p-2 flex-shrink-0">
+        <div class="flex-1 min-w-0"><h4 class="font-semibold text-sm truncate">${i.name}</h4><div class="flex items-center gap-2 mt-1">${i.oldPrice?`<span class="old-price text-xs">$${i.oldPrice}</span>`:''}<span class="text-neon-500 font-bold">$${i.price}</span></div>
+        <div class="flex items-center gap-3 mt-2"><button onclick="updQty(${i.id},-1)" class="qty-btn w-7 h-7 rounded-full border border-white/10 flex items-center justify-center text-gray-400 text-xs"><i data-lucide="minus" class="w-3 h-3"></i></button><span class="font-semibold text-sm w-5 text-center">${i.qty}</span><button onclick="updQty(${i.id},1)" class="qty-btn w-7 h-7 rounded-full border border-white/10 flex items-center justify-center text-gray-400 text-xs"><i data-lucide="plus" class="w-3 h-3"></i></button></div></div>
+        <div class="text-right flex flex-col items-end gap-2"><p class="font-bold">$${(i.price*i.qty).toFixed(2)}</p><button onclick="rmCart(${i.id})" class="text-gray-500 hover:text-red-400 transition-colors p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>`).join('')}</div>
+    <div class="glass rounded-2xl p-6 sm:p-8"><div class="space-y-3 mb-6">
+        <div class="flex justify-between text-sm"><span class="text-gray-400">Subtotal</span><span>$${s.toFixed(2)}</span></div>
+        <div class="flex justify-between text-sm"><span class="text-gray-400">Shipping</span><span>${ship===0?'<span class="text-neon-500">Free</span>':'$'+ship.toFixed(2)}</span></div>
+        ${ship>0?'<p class="text-gray-600 text-xs">Free shipping on orders $75+</p>':''}
+        <div class="flex justify-between text-sm"><span class="text-gray-400">Tax (14%)</span><span>$${tax.toFixed(2)}</span></div>
+        <div class="border-t border-white/6 pt-3 flex justify-between text-lg font-bold"><span>Total</span><span class="gradient-neon-text">$${tot.toFixed(2)}</span></div></div>
+        <button onclick="go('checkout')" class="btn-neon w-full font-semibold py-4 rounded-full flex items-center justify-center gap-2"><i data-lucide="lock" class="w-5 h-5"></i>Checkout</button>
+        <button onclick="go('shop')" class="w-full text-gray-400 text-sm mt-3 hover:text-neon-500 transition-colors text-center cursor-pointer bg-transparent border-none">← Keep Shopping</button></div>`;
+    lucide.createIcons();
+}
+
+function renderCheckout(){
+    if(!cart.length){go('cart');return}
+    const s=sub(),ship=s>=75?0:7.99,tax=s*.14,tot=s+ship+tax;
+    document.getElementById('ck-items').innerHTML=cart.map(i=>`<div class="flex items-center gap-3"><img src="${i.image}" class="w-11 h-11 rounded-lg object-contain bg-white/[.02] p-1 flex-shrink-0"><div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">${i.name}</p><p class="text-gray-500 text-xs">x${i.qty}</p></div><span class="text-sm font-semibold">$${(i.price*i.qty).toFixed(2)}</span></div>`).join('');
+    document.getElementById('ck-sub').textContent='$'+s.toFixed(2);
+    document.getElementById('ck-ship').textContent=ship===0?'Free':'$'+ship.toFixed(2);
+    document.getElementById('ck-tax').textContent='$'+tax.toFixed(2);
+    document.getElementById('ck-total').textContent='$'+tot.toFixed(2);
+}
+
+function doCheckout(e){
+    e.preventDefault();
+    const n=document.getElementById('f-name').value.trim(),ph=document.getElementById('f-phone').value.trim(),em=document.getElementById('f-email').value.trim(),ad=document.getElementById('f-addr').value.trim(),ci=document.getElementById('f-city').value;
+    if(!n||!ph||!em||!ad||!ci){toast('Please fill all required fields.','error');return}
+    document.getElementById('ord-num').textContent='Order #NX-'+Date.now().toString(36).toUpperCase();
+    document.getElementById('ok-modal').classList.remove('hidden');document.body.style.overflow='hidden';
+    cart=[];save();document.getElementById('ck-form').reset();
+}
+function closeOk(){document.getElementById('ok-modal').classList.add('hidden');document.body.style.overflow=''}
+
+function renderFootCats(){document.getElementById('foot-cats').innerHTML=Object.keys(catImgs).map(c=>`<li><a onclick="go('shop');setTimeout(()=>setCat('${c}'),100)" class="text-gray-500 hover:text-neon-500 text-sm cursor-pointer transition-colors">${catEmojis[c]} ${c}</a></li>`).join('')}
+
+window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');if(window.scrollY>60){n.style.background='rgba(6,6,9,.88)';n.style.backdropFilter='blur(16px)';n.style.borderBottom='1px solid rgba(0,255,136,.05)'}else{n.style.background='transparent';n.style.backdropFilter='none';n.style.borderBottom='none'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePM();closeOk();closeDrawer()}});
+
+document.addEventListener('DOMContentLoaded',()=>{renderHomeCats();renderFeatured();updBadge();renderFootCats();lucide.createIcons()});
+</script>
+</body>
+</html>
